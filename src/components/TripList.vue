@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { useTripsStore } from '@/state/useTripsStore.ts';
 import TripListItem from './TripListItem.vue';
+
+
 const tripsStore = useTripsStore();
-const { tripsInFuture } = tripsStore;
+//const { tripsInFuture } = tripsStore;
 
 const vHighlight = {
   mounted: (el: HTMLElement) => {
@@ -11,19 +13,18 @@ const vHighlight = {
 }
 
 const onTripDeleted = (id: number) => {
-    alert(`Trip ${id} was deleted`);
+    tripsStore.removeTrip(id);
 }
 </script>
 
 <template>
   <h2 v-highlight>You have so many trips!</h2>
   <ul>
-    <TripListItem v-for="trip in tripsInFuture" :key="trip.id" :trip="trip" @trip-deleted="onTripDeleted" />
+    <TripListItem v-for="trip in tripsStore.trips" :key="trip.id" :trip="trip" @trip-deleted="onTripDeleted" />
+     <p v-if="tripsStore.trips.length === 0">There are no trips.</p>
   </ul>
 </template>
 
 <style scoped>
-.is-highlight {
-    color: yellow;
-}
+
 </style>
