@@ -18,13 +18,14 @@ const onTripDeleted = (id: number) => {
 </script>
 
 <template>
-  <h2 v-highlight>You have so many trips!</h2>
   <ul>
     <TripListItem v-for="trip in tripsStore.trips" :key="trip.id" :trip="trip" @trip-deleted="onTripDeleted" />
-     <p v-if="tripsStore.trips.length === 0">There are no trips.</p>
   </ul>
+  <p v-if="tripsStore.trips.length === 0">There are no trips.</p>
 </template>
 
 <style scoped>
-
+ul {
+  padding: 0;
+}
 </style>

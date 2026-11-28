@@ -4,9 +4,22 @@ import { RouterLink } from 'vue-router';
 </script>
 
 <template>
-    <h2>Trip Overview</h2>
-    <RouterLink to="/trip-form">+ Add new trip</RouterLink>
-    <TripList />
+  <header class="page-header">
+    <h1>Trip Overview</h1>
+    <RouterLink role="button" to="/trip-form">+ Add new trip</RouterLink>
+  </header>
+  <TripList />
 </template>
 
-<style scoped></style>
+<style scoped>
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+</style>

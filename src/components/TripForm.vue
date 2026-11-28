@@ -19,16 +19,20 @@ const tripLengthString = computed((): '-' | 'short' | 'medium' | 'long' => {
   return 'long'
 })
 
+const today = new Date().toISOString().slice(0, 10)
+
 const validateForm = (): boolean => {
   errors.value = {}
   if (!formModel.value.name) {
     errors.value.name = 'Name is required'
+  } else if (formModel.value.name.length < 2) {
+    errors.value.name = 'Name must be at least 2 characters'
   }
-
   if (!formModel.value.date) {
     errors.value.date = 'Date is required'
+  } else if (formModel.value.date > today) {
+    errors.value.date = 'Date cannot be later than today'
   }
-  
   return Object.keys(errors.value).length === 0
 }
 
@@ -59,11 +63,11 @@ const { isFetching, data: geolocationInfo } = useQuery({
     </div>
     <div>
       <label for="tripDescription">Description</label>
-      <textarea id="tripDescription" v-model="formModel.description" />
+      <textarea id="tripDescription" maxlength="200" v-model="formModel.description" />
     </div>
     <div>
       <label for="tripDate">Start Date</label>
-      <input @input="validateForm" id="tripDate" type="date" v-model="formModel.date" />
+      <input @input="validateForm" id="tripDate" type="date" :max="today" v-model="formModel.date" />
       <p v-if="errors.date" class="error">{{ errors.date }}</p>
     </div>
     <div>

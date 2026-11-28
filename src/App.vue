@@ -11,8 +11,16 @@ export interface Trip {
 </script>
 
 <template>
-  <h1>Welcome</h1>
-  <RouterView />
+  <main class="container">
+    <RouterView />
+  </main>
 </template>
 
-<style scoped></style>
+<style>
+form .error {
+  margin-top: -0.75rem;
+  margin-bottom: 1rem;
+  color: #c62828;
+  font-size: 0.875rem;
+}
+</style>
